@@ -1,8 +1,13 @@
-# HustleHub
+# HustleHub+
+[![CI](https://github.com/nafsampson/Freelancing-Marketplace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nafsampson/Freelancing-Marketplace/actions/workflows/ci.yml)
+
+![React](https://img.shields.io/badge/Frontend-React-087EA4?logo=react&logoColor=white)
+![Express](https://img.shields.io/badge/API-Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-00684A?logo=mongodb&logoColor=white)
+![Playwright](https://img.shields.io/badge/Browser%20tests-Playwright-2E7D32)
 
 A freelance services marketplace built with React, Express and MongoDB. Clients discover services and book freelancers; freelancers manage gigs, respond to requests and track completed-work income. Administrators can view platform statistics, registered users and service listings.
 
-Originally developed as a university group project. No real payments are processed.
 
 ## Preview
 
@@ -10,8 +15,8 @@ Originally developed as a university group project. No real payments are process
 
 **Workflow:** browse services → request a booking → freelancer accepts and completes the work → view completed-work income.
 
-<details>
-<summary>View the booking workflow and administrator dashboard</summary>
+<details open>
+<summary>Booking workflow and administrator dashboard - click to minimise</summary>
 
 ### 1. Browse freelance services
 
@@ -45,7 +50,7 @@ The administrator overview displays user, role, service and booking counts.
 
 </details>
 
-Screenshots show a local demonstration using test accounts and sample data. No real payments are processed.
+Screenshots show a local demonstration using test accounts and sample data.
 
 ## Features
 
@@ -58,6 +63,29 @@ Screenshots show a local demonstration using test accounts and sample data. No r
 - Password hashing, input validation, rate limiting, account lockout and token revocation.
 - Responsive layouts, keyboard focus indicators and accessible navigation.
 
+## Security
+
+- Passwords hashed with bcrypt.
+- JWT authentication with token revocation on logout.
+- Role-based access for clients, freelancers and administrators.
+- Ownership checks prevent users from modifying another freelancer’s gigs or bookings.
+- Server-side validation and authoritative booking prices.
+- Rate limiting and temporary account lockout after repeated failed logins.
+- Structured logging with sensitive-value redaction.
+- Environment-based secrets excluded from version control.
+
+## Testing and quality assurance
+
+- **Backend unit tests:** authentication, authorisation, validation, booking rules, income reporting and tax calculations.
+- **MongoDB integration tests:** booking persistence, transaction rollback, ownership checks and competing status updates against a real local replica set.
+- **Frontend component tests:** forms, protected routes, dashboards, booking interactions and error handling.
+- **Playwright browser tests:** end-to-end workflows, responsive layouts and navigation.
+- **Postman/Newman collections:** API workflows, authentication and security scenarios.
+- **Manual testing:** client, freelancer and administrator workflows in a local environment.
+- **Static checks:** ESLint and frontend production builds.
+
+OWASP ZAP was used aswell for dynamic security scanning during the original university project.
+
 ## Technology
 
 | Layer | Tools |
@@ -69,6 +97,17 @@ Screenshots show a local demonstration using test accounts and sample data. No r
 | Automation | GitHub Actions, optional Docker configuration |
 
 The frontend API service calls Express routes. Authentication, role and validation middleware run before controllers access Mongoose models. Booking writes use a shared database transaction so related records commit or roll back together. The server connects to MongoDB before accepting HTTP requests.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `Backend/` | API routes, middleware, controllers, models and tests |
+| `frontend/` | React pages, shared components, API services and tests |
+| `scripts/dev-local.cjs` | Local development launcher |
+| `screenshots/` | Selected application preview and workflow captures |
+| `PostmanCollectionTests/` | API workflow and security test collections |
+| `.github/workflows/` | Continuous integration configuration |
 
 ## Local setup on Windows
 
@@ -176,17 +215,6 @@ Income is recognized on the recorded completion date. Completed legacy records w
 The estimator uses fixed 2027 South African income-tax brackets, the under-65 primary rebate and completed platform income only. It excludes other income, business expenses, deductions and credits. See the [SARS individual rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/). Estimates are illustrative and are not assessments or proof of payment.
 
 Prices are bounded and validated to two decimal places. Numeric amounts and output rounding suit this prototype; a payment system would need a reviewed money representation, reconciliation and payment-provider controls. Booking-page controls prevent repeated clicks, but server-side request idempotency across reloads or devices is not implemented. The single-member local replica set supports transactions without providing production high availability.
-
-## Repository structure
-
-| Path | Purpose |
-| --- | --- |
-| `Backend/` | API routes, middleware, controllers, models and tests |
-| `frontend/` | React pages, shared components, API services and tests |
-| `scripts/dev-local.cjs` | Local development launcher |
-| `screenshots/` | Selected application preview and workflow captures |
-| `PostmanCollectionTests/` | API workflow and security test collections |
-| `.github/workflows/` | Continuous integration configuration |
 
 ## Contributors
 
